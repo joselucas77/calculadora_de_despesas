@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Despesas</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="title">
+          <h1>Calculadora de Despesas da Casa</h1>
+          <p>
+            Adicione suas despesas (nome + valor). No final, veja o total e
+            divida com sua família.
+          </p>
+          <p class="footer-note">
+            Dica: pressione <span class="kbd">Enter</span> no campo de valor
+            para adicionar rapidamente.
+          </p>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- CARD: Cadastro + Lista -->
+        <section class="card">
+          <div class="card-header">
+            <strong>Adicionar despesa</strong>
+            <span class="hint">Ex: Aluguel • 1200,00</span>
+          </div>
+
+          <div class="card-body">
+            <div class="row">
+              <label>
+                Nome / Título
+                <input
+                  id="name"
+                  type="text"
+                  placeholder="Ex: Energia, Água, Internet..."
+                  autocomplete="off"
+                />
+              </label>
+
+              <label>
+                Valor (R$)
+                <input
+                  id="value"
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="Ex: 99,90"
+                  autocomplete="off"
+                />
+              </label>
+
+              <div class="actions">
+                <button class="btn-primary" id="addBtn">Adicionar</button>
+                <button
+                  class="btn-danger"
+                  id="clearBtn"
+                  title="Limpar todos os itens"
+                >
+                  Limpar tudo
+                </button>
+              </div>
+            </div>
+
+            <div class="list" id="list"></div>
+          </div>
+        </section>
+
+        <!-- CARD: Resumo -->
+        <aside class="card">
+          <div class="card-header">
+            <strong>Resumo</strong>
+            <span class="hint">Total + divisão</span>
+          </div>
+
+          <div class="card-body summary">
+            <div class="kpi">
+              <div class="label">Subtotal (itens adicionados)</div>
+              <div class="big" id="subtotal">R$ 0,00</div>
+            </div>
+
+            <div class="kpi">
+              <div class="label">Total</div>
+              <div class="big" id="total">R$ 0,00</div>
+              <div class="muted" id="itemsCount">0 itens</div>
+            </div>
+
+            <div class="split">
+              <div class="split-row">
+                <label>
+                  Dividir em quantas pessoas/vezes?
+                  <input id="splitCount" type="number" min="1" value="1" />
+                </label>
+                <button class="btn-primary" id="calcBtn">Calcular</button>
+              </div>
+
+              <div class="kpi">
+                <div class="label">Valor por pessoa/vez</div>
+                <div class="big" id="perPerson">R$ 0,00</div>
+                <div class="muted" id="splitHint">Dividindo por 1</div>
+              </div>
+            </div>
+
+            <p class="footer-note">
+              Agora sua lista fica salva automaticamente no navegador
+              (localStorage).
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">
+      <span class="dot"></span><span id="toastText"></span>
+    </div>
+  </body>
+</html>
